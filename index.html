@@ -1,0 +1,1649 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Syed Omar Aljunied — A Merchant's Legacy</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Lora:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --parchment: #FFEFD1;
+    --parchment-2: #FFDFA0;
+    --card: #FFFFFF;
+    --ink: #241F17;
+    --sepia: #8A5A24;
+    --gold: #FFA724;
+    --indigo: #0D8B94;
+    --indigo-deep: #086268;
+    --terracotta: #FF5A36;
+    --line: rgba(255,255,255,0.18);
+    --shadow: 0 12px 32px rgba(0,0,0,0.22);
+    --text-soft: #F7D98E;
+  }
+
+  *{ box-sizing:border-box; }
+  html{ scroll-behavior:smooth; }
+  body{
+    margin:0;
+    background:var(--indigo);
+    color:var(--parchment);
+    font-family:'Lora', serif;
+    line-height:1.65;
+    -webkit-font-smoothing:antialiased;
+  }
+  ::selection{ background: var(--gold); color:var(--indigo); }
+
+  h1,h2,h3,.display{
+    font-family:'Amiri', serif;
+    font-weight:700;
+    color:var(--parchment);
+    letter-spacing:0.01em;
+  }
+
+  .eyebrow{
+    font-family:'Lora', serif;
+    font-size:0.72rem;
+    text-transform:uppercase;
+    letter-spacing:0.28em;
+    color:var(--text-soft);
+    font-weight:600;
+  }
+
+  .wrap{
+    max-width:1080px;
+    margin:0 auto;
+    padding:0 6vw;
+  }
+
+  /* texture overlay */
+  body::before{
+    content:"";
+    position:fixed;
+    inset:0;
+    pointer-events:none;
+    z-index:2000;
+    opacity:0.05;
+    background-image:
+      radial-gradient(circle at 20% 30%, #000 0, transparent 1px),
+      radial-gradient(circle at 70% 60%, #000 0, transparent 1px),
+      radial-gradient(circle at 40% 80%, #000 0, transparent 1px);
+    background-size: 3px 3px, 5px 5px, 4px 4px;
+    mix-blend-mode:multiply;
+  }
+
+  /* ---------- Side nav ---------- */
+  .side-nav{
+    position:fixed;
+    right:30px;
+    top:50%;
+    transform:translateY(-50%);
+    z-index:500;
+    display:flex;
+    flex-direction:column;
+    gap:18px;
+  }
+  .side-nav button{
+    width:13px; height:13px;
+    border-radius:50%;
+    border:2px solid var(--sepia);
+    background:transparent;
+    cursor:pointer;
+    padding:0;
+    position:relative;
+    transition:all .3s ease;
+  }
+  .side-nav button.active{
+    background:var(--gold);
+    border-color:var(--gold);
+    transform:scale(1.3);
+  }
+  .side-nav button .tip{
+    position:absolute;
+    right:30px; top:50%;
+    transform:translateY(-50%);
+    white-space:nowrap;
+    font-family:'Lora',serif;
+    font-weight:600;
+    font-size:1rem;
+    letter-spacing:0.06em;
+    text-transform:uppercase;
+    color:var(--ink);
+    background:var(--card);
+    border:1.5px solid var(--gold);
+    border-radius:8px;
+    padding:8px 14px;
+    box-shadow:var(--shadow);
+    opacity:0;
+    transition:opacity .25s ease;
+    pointer-events:none;
+  }
+  .side-nav button:hover .tip, .side-nav button:focus .tip, .side-nav button.tapped .tip{ opacity:1; }
+  @media (max-width:760px){ .side-nav{ display:none; } }
+
+  /* ---------- Hero ---------- */
+  .hero{
+    min-height:100svh;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    justify-content:center;
+    text-align:center;
+    position:relative;
+    padding:6vh 6vw;
+    overflow:hidden;
+    background:
+      radial-gradient(ellipse at 50% -10%, rgba(255,167,36,0.14), transparent 55%),
+      var(--indigo);
+  }
+  .hero .flag-icon{
+    width:64px; height:44px;
+    margin-bottom:28px;
+    opacity:0.9;
+  }
+  .hero h1{
+    font-size:clamp(2.6rem, 8vw, 5.4rem);
+    line-height:1.02;
+    margin:0 0 18px;
+  }
+  .hero .subtitle{
+    font-family:'Amiri', serif;
+    font-style:italic;
+    font-size:clamp(1.05rem, 2.2vw, 1.4rem);
+    color:var(--text-soft);
+    max-width:600px;
+    margin:0 auto 6px;
+  }
+  .hero .years{
+    margin-top:22px;
+    font-family:'Lora',serif;
+    letter-spacing:0.35em;
+    font-size:0.85rem;
+    color:var(--gold);
+    text-transform:uppercase;
+  }
+  .hero-caravan{
+    position:absolute;
+    bottom:0; left:0; right:0;
+    height:min(30vh, 220px);
+    display:flex;
+    align-items:flex-end;
+    justify-content:center;
+    opacity:0.85;
+  }
+  .hero-caravan svg{ height:100%; width:auto; }
+
+  @keyframes sway{
+    0%,100%{ transform:rotate(-2deg); }
+    50%{ transform:rotate(2deg); }
+  }
+  .palm-sway{ transform-origin:bottom center; animation:sway 4.5s ease-in-out infinite; }
+  .palm-sway.p2{ animation-duration:5.2s; animation-delay:0.4s; }
+
+  @keyframes camel-walk{
+    0%,100%{ transform:translateY(0); }
+    50%{ transform:translateY(-4px); }
+  }
+  .camel-bob{ animation:camel-walk 2.6s ease-in-out infinite; transform-origin:bottom center; }
+
+  @keyframes ship-bob{
+    0%,100%{ transform:translateY(0) rotate(0deg); }
+    50%{ transform:translateY(-3px) rotate(-2deg); }
+  }
+  .ship-bob{ animation:ship-bob 2.2s ease-in-out infinite; transform-origin:center; }
+
+  .flag-icon{ cursor:pointer; transition:transform .2s ease; }
+  .flag-icon:hover{ transform:scale(1.08) rotate(-2deg); }
+  .flag-fact{
+    position:relative;
+    max-width:280px;
+    margin:14px auto 0;
+    background:var(--card);
+    border:1px solid var(--gold);
+    border-radius:16px;
+    padding:12px 16px;
+    font-size:0.85rem;
+    color:var(--sepia);
+    opacity:0;
+    max-height:0;
+    overflow:hidden;
+    transition:opacity .3s ease, max-height .3s ease, margin .3s ease;
+  }
+  .flag-fact.show{ opacity:1; max-height:100px; margin-top:14px; }
+
+  .scroll-cue{
+    position:absolute;
+    bottom:22px; left:50%;
+    transform:translateX(-50%);
+    font-size:0.68rem;
+    letter-spacing:0.3em;
+    text-transform:uppercase;
+    color:var(--text-soft);
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    gap:8px;
+    animation:bob 2.4s ease-in-out infinite;
+  }
+  .scroll-cue::after{
+    content:"";
+    width:1px; height:28px;
+    background:linear-gradient(var(--text-soft), transparent);
+  }
+  @keyframes bob{ 0%,100%{transform:translate(-50%,0);} 50%{transform:translate(-50%,6px);} }
+
+  /* ---------- Sections generic ---------- */
+  section{
+    padding:min(10vh,90px) 0;
+    position:relative;
+    border-top:1px solid var(--line);
+    min-height:100vh;
+    display:flex;
+    align-items:center;
+  }
+  section > .wrap{
+    width:100%;
+  }
+  .section-head{
+    margin-bottom:52px;
+  }
+  .section-head h2{
+    font-size:clamp(1.9rem, 4vw, 2.8rem);
+    margin:10px 0 0;
+  }
+  .fade-up{
+    opacity:0;
+    transform:translateY(28px);
+    transition:opacity .8s cubic-bezier(.2,.7,.3,1), transform .8s cubic-bezier(.2,.7,.3,1);
+  }
+  .fade-up.in{ opacity:1; transform:translateY(0); }
+
+  /* Intro */
+  .intro-grid{
+    display:grid;
+    grid-template-columns: 1.1fr 0.9fr;
+    gap:60px;
+    align-items:center;
+  }
+  .intro-lede{
+    font-family:'Amiri', serif;
+    font-size:clamp(1.3rem, 2.4vw, 1.7rem);
+    line-height:1.5;
+    color:var(--gold);
+  }
+  .intro-facts{
+    display:flex;
+    flex-direction:column;
+    gap:22px;
+    border-left:2px solid var(--gold);
+    padding-left:24px;
+  }
+  .intro-facts .fact-year{
+    font-family:'Amiri',serif;
+    color:var(--terracotta);
+    font-size:1rem;
+    font-weight:700;
+  }
+  .intro-camel svg{ width:100%; height:auto; opacity:0.9; }
+  @media (max-width:860px){ .intro-grid{ grid-template-columns:1fr; gap:36px; } }
+
+  /* ---------- Timeline (signature element) ---------- */
+  .voyage{
+    position:relative;
+  }
+  .voyage-note{
+    max-width:560px;
+    color:var(--text-soft);
+    font-style:italic;
+    font-family:'Amiri',serif;
+    margin-top:10px;
+    font-size:1.05rem;
+  }
+  .voyage-track-wrap{
+    margin-top:64px;
+    overflow-x:auto;
+    padding-bottom:8px;
+    -webkit-overflow-scrolling:touch;
+  }
+  .voyage-track{
+    position:relative;
+    display:flex;
+    min-width:920px;
+    padding-top:44px;
+    padding-bottom:10px;
+  }
+  .voyage-line{
+    position:absolute;
+    top:66px; left:0; right:0;
+    height:2px;
+    background:repeating-linear-gradient(to right, var(--gold) 0 8px, transparent 8px 15px);
+  }
+  .voyage-ship{
+    position:absolute;
+    top:38px;
+    width:34px; height:34px;
+    transition: left .6s cubic-bezier(.2,.7,.2,1);
+    z-index:5;
+    filter:drop-shadow(0 3px 4px rgba(0,0,0,0.25));
+  }
+  .voyage-point{
+    flex:1;
+    position:relative;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    cursor:pointer;
+    padding:0 6px;
+    background:none;
+    border:none;
+    font-family:inherit;
+    color:inherit;
+  }
+  .voyage-dot{
+    width:15px; height:15px;
+    border-radius:50%;
+    background:var(--parchment);
+    border:2.5px solid var(--indigo);
+    position:relative;
+    z-index:4;
+    margin-top:59px;
+    transition:all .25s ease;
+  }
+  .voyage-point.active .voyage-dot{
+    background:var(--gold);
+    border-color:var(--gold);
+    transform:scale(1.3);
+  }
+  .voyage-year{
+    font-family:'Amiri',serif;
+    font-weight:700;
+    font-size:1.05rem;
+    color:var(--gold);
+    margin-bottom:6px;
+  }
+  .voyage-label{
+    margin-top:12px;
+    font-size:0.72rem;
+    letter-spacing:0.06em;
+    text-transform:uppercase;
+    color:var(--text-soft);
+    text-align:center;
+    max-width:130px;
+  }
+  .voyage-card{
+    margin-top:38px;
+    background:rgba(255,255,255,0.08);
+    border:1px solid rgba(255,255,255,0.22);
+    border-radius:18px;
+    padding:34px 38px;
+    box-shadow:var(--shadow);
+    display:grid;
+    grid-template-columns:auto 1fr;
+    gap:26px;
+    align-items:flex-start;
+  }
+  .voyage-card .icon{ width:44px; height:44px; flex-shrink:0; color:var(--gold); }
+  .voyage-card h3{
+    font-size:1.4rem;
+    margin:0 0 8px;
+    color:var(--parchment);
+  }
+  .voyage-card p{ margin:0; color:var(--gold); }
+  @media (max-width:760px){
+    .voyage-card{ grid-template-columns:1fr; }
+  }
+
+  /* ---------- Three-point sections (now flip cards) ---------- */
+  .trio{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:28px;
+  }
+  .flip-outer{
+    perspective:1400px;
+    min-height:210px;
+  }
+  .flip-outer button.flip-inner{
+    all:unset;
+    display:block;
+    position:relative;
+    width:100%;
+    height:100%;
+    min-height:210px;
+    cursor:pointer;
+    transform-style:preserve-3d;
+    transition:transform .6s cubic-bezier(.2,.7,.2,1);
+  }
+  .flip-outer.flipped button.flip-inner{ transform:rotateY(180deg); }
+  .flip-face{
+    position:absolute;
+    inset:0;
+    backface-visibility:hidden;
+    background:rgba(255,255,255,0.08);
+    border:1px solid rgba(255,255,255,0.22);
+    padding:28px 24px;
+    border-radius:16px;
+    display:flex;
+    flex-direction:column;
+    color:var(--parchment);
+  }
+  .flip-face.back{
+    transform:rotateY(180deg);
+    background:rgba(255,167,36,0.16);
+    color:var(--parchment);
+    border-color:rgba(255,167,36,0.45);
+  }
+  .flip-face .num{
+    font-family:'Amiri',serif;
+    font-size:0.85rem;
+    color:var(--gold);
+    letter-spacing:0.15em;
+  }
+  .flip-face.back .num{ color:#FFD98E; }
+  .flip-face p{ margin:14px 0 0; font-size:1.02rem; color:var(--gold); }
+  .flip-face.back p{ color:#FFD98E; }
+  .flip-face .icon{ width:34px; height:34px; color:var(--gold); margin-bottom:8px; }
+  .flip-face.back .icon{ color:#FFD98E; }
+  .flip-hint{
+    margin-top:auto;
+    padding-top:14px;
+    font-size:0.85rem;
+    font-weight:700;
+    letter-spacing:0.02em;
+    text-transform:none;
+    color:var(--terracotta);
+    opacity:1;
+  }
+  .flip-face.back .flip-hint{ color:#FFD98E; }
+  .legacy-section .flip-face{
+    background:rgba(236,224,196,0.06);
+    border:1px solid rgba(236,224,196,0.18);
+    color:var(--parchment);
+  }
+  .legacy-section .flip-face .icon{ color:#D7B25B; }
+  .legacy-section .flip-face .num{ color:#D7B25B; }
+  .legacy-section .flip-face.back{ background:rgba(215,178,91,0.16); border-color:rgba(215,178,91,0.4); }
+  @media (max-width:820px){ .trio{ grid-template-columns:1fr; } }
+
+  /* Bigger flip cards specifically for the "shape Singapore" section */
+  #shape .flip-outer{ min-height:320px; }
+  #shape .flip-outer button.flip-inner{ min-height:320px; }
+  #shape .flip-face{ padding:42px 34px; justify-content:center; }
+  #shape .flip-face .num{ font-size:1.05rem; }
+  #shape .flip-face p{ font-size:1.2rem; line-height:1.6; margin-top:18px; }
+  #shape .flip-hint{ font-size:0.72rem; }
+
+  /* ---------- Accordion (intro facts) ---------- */
+  .accordion-item{
+    border-bottom:1px solid var(--line);
+  }
+  .accordion-item:first-child{ border-top:1px solid var(--line); }
+  .accordion-trigger{
+    all:unset;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    width:100%;
+    padding:20px 2px;
+    cursor:pointer;
+    gap:16px;
+  }
+  .accordion-trigger .fact-year{
+    font-family:'Amiri',serif;
+    color:var(--terracotta);
+    font-size:1.05rem;
+    font-weight:700;
+    white-space:nowrap;
+  }
+  .accordion-trigger .fact-title{
+    flex:1;
+    text-align:left;
+    font-size:1.02rem;
+    color:var(--parchment);
+  }
+  .accordion-plus{
+    width:22px; height:22px;
+    flex-shrink:0;
+    position:relative;
+  }
+  .accordion-plus::before, .accordion-plus::after{
+    content:"";
+    position:absolute;
+    background:var(--gold);
+    transition:transform .3s ease;
+  }
+  .accordion-plus::before{ width:14px; height:2px; top:10px; left:4px; }
+  .accordion-plus::after{ width:2px; height:14px; top:4px; left:10px; }
+  .accordion-item.open .accordion-plus::after{ transform:rotate(90deg); }
+  .accordion-panel{
+    max-height:0;
+    overflow:hidden;
+    transition:max-height .4s ease;
+  }
+  .accordion-item.open .accordion-panel{ max-height:200px; }
+  .accordion-panel-inner{
+    padding:0 2px 22px;
+    color:var(--gold);
+    font-size:0.98rem;
+    max-width:520px;
+  }
+
+  /* ---------- Team ---------- */
+  .team-grid{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:28px;
+  }
+  .team-card{
+    perspective:1400px;
+    min-height:230px;
+  }
+  .team-card button.flip-inner{
+    all:unset;
+    display:block;
+    position:relative;
+    width:100%; height:100%;
+    min-height:230px;
+    cursor:pointer;
+    transform-style:preserve-3d;
+    transition:transform .6s cubic-bezier(.2,.7,.2,1);
+  }
+  .team-card.flipped button.flip-inner{ transform:rotateY(180deg); }
+  .team-face{
+    position:absolute; inset:0;
+    backface-visibility:hidden;
+    border:1px solid rgba(255,255,255,0.22);
+    border-radius:16px;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    justify-content:center;
+    text-align:center;
+    padding:26px;
+    background:rgba(255,255,255,0.08);
+  }
+  .team-face.back{
+    transform:rotateY(180deg);
+    background:var(--terracotta);
+    color:var(--parchment);
+  }
+  .team-face .avatar{
+    width:56px; height:56px;
+    border-radius:50%;
+    border:2px solid var(--gold);
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    margin-bottom:16px;
+    color:var(--gold);
+  }
+  .team-face .avatar svg{ width:28px; height:28px; }
+  .team-face h3{ margin:0 0 6px; font-size:1.3rem; }
+  .team-face .role{
+    font-size:0.72rem;
+    letter-spacing:0.15em;
+    text-transform:uppercase;
+    color:var(--text-soft);
+  }
+  .team-face.back .role{ color:#F3DEC8; }
+  @media (max-width:820px){ .team-grid{ grid-template-columns:1fr; } }
+
+  /* ---------- Quiz ---------- */
+  .quiz-card{
+    background:rgba(255,255,255,0.08);
+    border:1px solid rgba(255,255,255,0.22);
+    border-radius:18px;
+    padding:34px 38px;
+    max-width:700px;
+    margin:0 auto;
+    box-shadow:var(--shadow);
+    color:var(--parchment);
+  }
+  .quiz-progress{
+    display:flex;
+    gap:8px;
+    margin-bottom:26px;
+  }
+  .quiz-progress span{
+    flex:1;
+    height:3px;
+    background:rgba(255,255,255,0.22);
+    border-radius:10px;
+    overflow:hidden;
+  }
+  .quiz-progress span.done{ background:var(--gold); }
+  .quiz-question{
+    font-family:'Amiri',serif;
+    font-size:1.3rem;
+    margin:0 0 22px;
+    color:var(--gold);
+  }
+  .quiz-options{
+    display:flex;
+    flex-direction:column;
+    gap:12px;
+  }
+  .quiz-option{
+    all:unset;
+    display:block;
+    padding:14px 18px;
+    border:1px solid rgba(255,255,255,0.3);
+    border-radius:16px;
+    cursor:pointer;
+    font-size:0.98rem;
+    color:var(--parchment);
+    transition:all .2s ease;
+  }
+  .quiz-option:hover{ border-color:var(--gold); }
+  .quiz-option.correct{ background:#2F4A34; border-color:#2F4A34; color:#EFEADA; }
+  .quiz-option.wrong{ background:#5C2B22; border-color:#5C2B22; color:#EFEADA; }
+  .quiz-option[disabled]{ cursor:default; }
+  .quiz-feedback{
+    margin-top:18px;
+    font-size:0.92rem;
+    color:var(--text-soft);
+    min-height:22px;
+  }
+  .quiz-next{
+    all:unset;
+    display:inline-block;
+    margin-top:20px;
+    padding:10px 22px;
+    background:var(--gold);
+    color:var(--ink);
+    border-radius:10px;
+    font-size:0.8rem;
+    letter-spacing:0.1em;
+    text-transform:uppercase;
+    cursor:pointer;
+    font-weight:700;
+    opacity:0;
+    pointer-events:none;
+    transition:opacity .25s ease;
+  }
+  .quiz-next.show{ opacity:1; pointer-events:auto; }
+  .quiz-done{
+    text-align:center;
+  }
+  .quiz-done .score{
+    font-family:'Amiri',serif;
+    font-size:2.2rem;
+    color:var(--terracotta);
+    margin-bottom:10px;
+  }
+  .quiz-restart{
+    all:unset;
+    margin-top:18px;
+    display:inline-block;
+    color:var(--gold);
+    text-decoration:underline;
+    cursor:pointer;
+    font-size:0.85rem;
+  }
+
+  /* ---------- Fun Facts (flip cards) ---------- */
+  .fun-grid{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:22px;
+  }
+  .fun-card{
+    perspective:1400px;
+    min-height:230px;
+  }
+  .fun-card button.flip-inner{
+    all:unset;
+    display:block;
+    position:relative;
+    width:100%; height:100%;
+    min-height:230px;
+    cursor:pointer;
+    transform-style:preserve-3d;
+    transition:transform .6s cubic-bezier(.2,.7,.2,1);
+  }
+  .fun-card.flipped button.flip-inner{ transform:rotateY(180deg); }
+  .fun-face{
+    position:absolute; inset:0;
+    backface-visibility:hidden;
+    background:rgba(255,255,255,0.08);
+    border:3px dashed var(--terracotta);
+    border-radius:18px;
+    padding:26px 22px;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    justify-content:center;
+    text-align:center;
+    transition:box-shadow .2s ease;
+  }
+  .fun-card:hover .fun-face{ box-shadow:var(--shadow); }
+  .fun-face.back{
+    transform:rotateY(180deg);
+    background:rgba(255,167,36,0.16);
+    border:3px solid rgba(255,167,36,0.5);
+    color:var(--parchment);
+  }
+  .fun-face .emoji{ font-size:2.3rem; display:block; margin-bottom:12px; }
+  .fun-face .fun-title{
+    font-family:'Amiri',serif;
+    font-weight:700;
+    font-size:1.08rem;
+    color:var(--gold);
+  }
+  .fun-face.back .fun-title{ color:#F7D98E; font-size:0.95rem; }
+  .fun-face .fun-body{
+    margin-top:12px;
+    font-size:0.94rem;
+    color:var(--gold);
+    line-height:1.55;
+  }
+  .fun-face .fun-cue{
+    margin-top:14px;
+    font-size:0.82rem;
+    font-weight:700;
+    color:var(--terracotta);
+  }
+  @media (max-width:820px){ .fun-grid{ grid-template-columns:1fr 1fr; } }
+  @media (max-width:560px){ .fun-grid{ grid-template-columns:1fr; } }
+
+  /* ---------- Confetti ---------- */
+  .confetti-piece{
+    position:fixed;
+    top:-20px;
+    width:9px; height:14px;
+    z-index:3000;
+    pointer-events:none;
+    animation-name:confetti-fall;
+    animation-timing-function:linear;
+    animation-fill-mode:forwards;
+  }
+  @keyframes confetti-fall{
+    0%{ transform:translateY(0) rotate(0deg); opacity:1; }
+    100%{ transform:translateY(105vh) rotate(540deg); opacity:0.9; }
+  }
+
+  /* ---------- Legacy ---------- */
+  .legacy-section{
+    background:var(--indigo);
+    color:var(--parchment);
+    border-top:none;
+  }
+  .legacy-section .eyebrow{ color:#C9B98A; }
+  .legacy-section h2{ color:var(--parchment); }
+  .legacy-section .trio .card{
+    background:rgba(236,224,196,0.06);
+    border:1px solid rgba(236,224,196,0.18);
+    color:var(--parchment);
+  }
+  .legacy-section .trio .card .icon{ color:#D7B25B; }
+  .legacy-section .trio .card .num{ color:#D7B25B; }
+  .legacy-chips{
+    margin-top:56px;
+    display:flex;
+    gap:20px;
+    flex-wrap:wrap;
+  }
+  .legacy-chip{
+    flex:1;
+    min-width:220px;
+    border:1px solid rgba(236,224,196,0.25);
+    padding:22px 22px;
+    border-radius:16px;
+    background:rgba(236,224,196,0.04);
+  }
+  .legacy-chips .flip-outer{ flex:1; min-width:220px; }
+  .legacy-chips .flip-face{ justify-content:center; }
+  .chip-label{
+    font-family:'Amiri',serif;
+    font-weight:700;
+    font-size:1.05rem;
+    color:#D7B25B;
+    margin-bottom:6px;
+  }
+  .legacy-chips .flip-face p{ margin:0; font-size:0.95rem; color:var(--gold); }
+  .legacy-chips .flip-hint{ color:#D7B25B; }
+
+  /* ---------- Conclusion ---------- */
+  .conclusion{
+    text-align:center;
+  }
+  .conclusion blockquote{
+    font-family:'Amiri',serif;
+    font-style:italic;
+    font-size:clamp(1.3rem,3vw,1.9rem);
+    line-height:1.6;
+    max-width:780px;
+    margin:0 auto;
+    color:var(--gold);
+  }
+  .conclusion blockquote span.mark{
+    color:var(--terracotta);
+  }
+  .conclusion-rule{
+    width:60px; height:2px;
+    background:var(--gold);
+    margin:34px auto 0;
+  }
+
+  /* ---------- Footer ---------- */
+  footer{
+    text-align:center;
+    padding:100px 6vw 60px;
+    position:relative;
+    background:linear-gradient(to bottom, var(--indigo), var(--indigo-deep));
+  }
+  footer .mosque{ width:min(560px,80vw); height:auto; margin:0 auto; opacity:0.85; }
+  footer h2{ font-size:clamp(2.2rem,5vw,3rem); margin:18px 0 6px; }
+  footer .credit{
+    margin-top:40px;
+    font-size:0.78rem;
+    letter-spacing:0.15em;
+    text-transform:uppercase;
+    color:var(--text-soft);
+  }
+  footer .credit .names{
+    margin-top:8px;
+    font-family:'Amiri',serif;
+    font-size:1rem;
+    letter-spacing:0.02em;
+    text-transform:none;
+    color:var(--parchment);
+  }
+
+  @media (max-width:600px){
+    .wrap{ padding:0 7vw; }
+    section{ padding:80px 0; }
+  }
+</style>
+</head>
+<body>
+
+<nav class="side-nav" id="sideNav">
+  <button data-target="#hero"><span class="tip">Begin the Journey</span></button>
+  <button data-target="#team"><span class="tip">Our Team</span></button>
+  <button data-target="#intro"><span class="tip">Introduction</span></button>
+  <button data-target="#voyage"><span class="tip">Timeline</span></button>
+  <button data-target="#shape"><span class="tip">Shaping Singapore</span></button>
+  <button data-target="#business"><span class="tip">Business</span></button>
+  <button data-target="#legacy"><span class="tip">Legacy</span></button>
+  <button data-target="#funfacts"><span class="tip">Fun Facts</span></button>
+  <button data-target="#quiz"><span class="tip">Test Yourself</span></button>
+  <button data-target="#conclusion"><span class="tip">Conclusion</span></button>
+</nav>
+
+<!-- HERO -->
+<section id="hero" class="hero" style="border-top:none;">
+  <div class="hero-caravan">
+    <svg viewBox="0 0 900 220" preserveAspectRatio="xMidYMax meet" xmlns="http://www.w3.org/2000/svg">
+      <g stroke="#FFE8B8" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round" opacity="0.75">
+        <!-- ground line -->
+        <path d="M0 210 H900" stroke-dasharray="1 10"/>
+        <!-- palm 1 -->
+        <g class="palm-sway" transform="translate(70,110)">
+          <path d="M0 100 C-4 60 2 30 0 0"/>
+          <path d="M0 8 C-30 -6 -46 -22 -50 -34"/>
+          <path d="M0 4 C-26 8 -44 2 -54 -10"/>
+          <path d="M0 0 C10 -20 26 -32 38 -36"/>
+          <path d="M0 4 C18 -4 34 -16 40 -30"/>
+          <path d="M0 10 C6 -8 4 -26 -2 -40"/>
+        </g>
+        <!-- palm 2 -->
+        <g class="palm-sway p2" transform="translate(830,120)">
+          <path d="M0 90 C4 54 -2 26 0 0"/>
+          <path d="M0 6 C28 -8 42 -22 46 -32"/>
+          <path d="M0 2 C24 6 40 0 48 -10"/>
+          <path d="M0 -2 C-10 -18 -24 -28 -34 -32"/>
+          <path d="M0 4 C-16 -4 -30 -14 -36 -26"/>
+        </g>
+        <!-- camel + rider -->
+        <g class="camel-bob" transform="translate(370,60)">
+          <path d="M0 130 C0 120 4 112 4 100 L6 70"/>
+          <path d="M40 130 C40 120 36 112 36 100 L34 70"/>
+          <path d="M70 130 C70 120 74 112 74 100 L76 70"/>
+          <path d="M104 130 C104 120 100 112 100 100 L98 70"/>
+          <path d="M2 70 C-6 66 -10 56 -6 46 C0 44 6 48 8 56"/>
+          <path d="M8 56 L8 34 C8 20 16 8 28 4 C34 2 40 4 42 10"/>
+          <path d="M42 10 C58 6 78 12 88 26 C96 36 100 50 96 62 L98 70"/>
+          <path d="M6 70 C20 60 56 58 76 66 C88 70 96 70 98 70"/>
+          <path d="M28 4 C24 -4 26 -12 32 -16 C38 -19 44 -16 44 -10 C44 -4 40 0 34 2"/>
+          <!-- rider -->
+          <g transform="translate(48,-28)">
+            <path d="M0 40 C0 30 4 22 10 18"/>
+            <path d="M10 18 C8 8 12 -2 22 -6 C30 -9 38 -6 40 2"/>
+            <path d="M22 -6 C20 -14 24 -22 32 -24 C38 -25 42 -21 41 -15 C40 -9 35 -6 30 -7"/>
+            <path d="M40 2 C46 4 52 10 52 18"/>
+          </g>
+        </g>
+      </g>
+    </svg>
+  </div>
+
+  <button class="flag-icon" id="flagBtn" style="border:none;background:none;padding:0;" aria-label="Tap for a fun fact">
+    <svg viewBox="0 0 100 68" fill="none" xmlns="http://www.w3.org/2000/svg" style="width:64px;height:44px;">
+      <rect x="1" y="1" width="98" height="66" fill="#2B2013"/>
+      <rect x="1" y="34" width="98" height="33" fill="#C9AF7A"/>
+      <path d="M24 15c-6 0-11 5-11 11s5 11 11 11c2 0 3.8-.5 5.4-1.4-3.6-.7-6.4-4-6.4-7.9s2.8-7.2 6.4-7.9C27.8 18.5 26 18 24 18" fill="#ECE0C4" transform="translate(0,3)"/>
+      <g fill="#ECE0C4">
+        <circle cx="42" cy="19" r="1.6"/>
+        <circle cx="46" cy="24" r="1.6"/>
+        <circle cx="46" cy="30" r="1.6"/>
+        <circle cx="42" cy="35" r="1.6"/>
+      </g>
+    </svg>
+  </button>
+  <div class="flag-fact" id="flagFact">🌙 Psst — tap the camel, the ship, and cards all through this site. Almost everything moves!</div>
+
+  <span class="eyebrow">History Project · WA3</span>
+  <h1>Syed Omar<br/>Aljunied</h1>
+  <p class="subtitle">A visionary merchant. A generous leader. A lasting legacy.</p>
+  <p class="years">1792 &nbsp;—&nbsp; 1852</p>
+
+  <div class="scroll-cue">Begin the journey</div>
+</section>
+
+<!-- TEAM -->
+<section id="team">
+  <div class="wrap">
+    <div class="section-head fade-up">
+      <span class="eyebrow">Who Made This</span>
+      <h2>Our Team</h2>
+    </div>
+    <div class="team-grid fade-up">
+      <div class="team-card">
+        <button class="flip-inner">
+          <div class="team-face front">
+            <div class="avatar"><svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="20" cy="14" r="7"/><path d="M6 34 C6 24 12 20 20 20 C28 20 34 24 34 34"/></svg></div>
+            <h3>Nikhil</h3>
+            <div class="role">Team Member</div>
+          </div>
+          <div class="team-face back">
+            <h3 style="color:var(--parchment);">Nikhil</h3>
+            <p style="margin-top:8px; font-size:0.9rem;">Part of the WA3 History Project team.</p>
+          </div>
+        </button>
+      </div>
+      <div class="team-card">
+        <button class="flip-inner">
+          <div class="team-face front">
+            <div class="avatar"><svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="20" cy="14" r="7"/><path d="M6 34 C6 24 12 20 20 20 C28 20 34 24 34 34"/></svg></div>
+            <h3>Arnav</h3>
+            <div class="role">Team Member</div>
+          </div>
+          <div class="team-face back">
+            <h3 style="color:var(--parchment);">Arnav</h3>
+            <p style="margin-top:8px; font-size:0.9rem;">Part of the WA3 History Project team.</p>
+          </div>
+        </button>
+      </div>
+      <div class="team-card">
+        <button class="flip-inner">
+          <div class="team-face front">
+            <div class="avatar"><svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="20" cy="14" r="7"/><path d="M6 34 C6 24 12 20 20 20 C28 20 34 24 34 34"/></svg></div>
+            <h3>Rifaie</h3>
+            <div class="role">Team Member</div>
+          </div>
+          <div class="team-face back">
+            <h3 style="color:var(--parchment);">Rifaie</h3>
+            <p style="margin-top:8px; font-size:0.9rem;">Part of the WA3 History Project team.</p>
+          </div>
+        </button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- INTRO -->
+<section id="intro">
+  <div class="wrap">
+    <div class="section-head fade-up">
+      <span class="eyebrow">Introduction</span>
+      <h2>Who was Syed Omar Aljunied?</h2>
+    </div>
+    <div class="intro-grid">
+      <div class="intro-lede fade-up">
+        Syed Omar Aljunied was a respected Arab merchant and philanthropist —
+        a man remembered less for the fortune he built than for what he chose
+        to do with it.
+      </div>
+      <div class="intro-facts fade-up" id="introAccordion" style="border-left:none; padding-left:0;">
+        <div class="accordion-item">
+          <button class="accordion-trigger">
+            <span class="fact-year">Early 19th&nbsp;c.</span>
+            <span class="fact-title">He left Hadhramaut for a growing British port</span>
+            <span class="accordion-plus"></span>
+          </button>
+          <div class="accordion-panel">
+            <div class="accordion-panel-inner">He left Hadhramaut, Yemen, and made the long voyage to Singapore in its earliest years as a British trading port — part of a wider wave of Arab merchants drawn by the island's new free-trade status.</div>
+          </div>
+        </div>
+        <div class="accordion-item">
+          <button class="accordion-trigger">
+            <span class="fact-year">Legacy</span>
+            <span class="fact-title">Remembered as both trader and patron</span>
+            <span class="accordion-plus"></span>
+          </button>
+          <div class="accordion-panel">
+            <div class="accordion-panel-inner">He is remembered both as a shrewd, successful trader and as a generous patron of his community's welfare — a combination that shaped how Singaporeans still speak of him today.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- VOYAGE / TIMELINE -->
+<section id="voyage" class="voyage">
+  <div class="wrap">
+    <div class="section-head fade-up">
+      <span class="eyebrow">His Life, Point by Point</span>
+      <h2>The Voyage of a Merchant</h2>
+      <p class="voyage-note">Click any year on the route below to follow Syed Omar Aljunied from Hadhramaut to the Singapore River — and beyond.</p>
+    </div>
+
+    <div class="voyage-track-wrap fade-up">
+      <div class="voyage-track" id="voyageTrack">
+        <div class="voyage-line"></div>
+        <div class="voyage-ship" id="voyageShip">
+          <div class="ship-bob">
+            <svg viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M6 26 L34 26 L30 34 L10 34 Z" fill="#9B4B30"/>
+              <path d="M20 26 V6" stroke="#2B2013" stroke-width="2"/>
+              <path d="M20 8 L34 24 L20 24 Z" fill="#ECE0C4" stroke="#2B2013" stroke-width="1.2"/>
+              <path d="M20 10 L9 24 L20 24 Z" fill="#F5ECD6" stroke="#2B2013" stroke-width="1.2"/>
+            </svg>
+          </div>
+        </div>
+        <!-- points injected by JS -->
+      </div>
+    </div>
+
+    <div class="voyage-card" id="voyageCard"></div>
+  </div>
+</section>
+
+<!-- SHAPE SINGAPORE -->
+<section id="shape">
+  <div class="wrap">
+    <div class="section-head fade-up">
+      <span class="eyebrow">A Question Worth Asking</span>
+      <h2>How did one merchant help shape Singapore?</h2>
+    </div>
+    <div class="trio fade-up">
+      <div class="flip-outer">
+        <button class="flip-inner">
+          <div class="flip-face front">
+            <div class="num">I.</div>
+            <p>He grew Singapore's economy through successful, wide-reaching trade.</p>
+            <div class="flip-hint">👉 Tap to flip!</div>
+          </div>
+          <div class="flip-face back">
+            <div class="num">Why it mattered</div>
+            <p>Every successful trader who chose Singapore over other ports helped prove the young settlement could compete as a serious hub of regional commerce.</p>
+          </div>
+        </button>
+      </div>
+      <div class="flip-outer">
+        <button class="flip-inner">
+          <div class="flip-face front">
+            <div class="num">II.</div>
+            <p>He donated land that went on to support community development.</p>
+            <div class="flip-hint">👉 Tap to flip!</div>
+          </div>
+          <div class="flip-face back">
+            <div class="num">Why it mattered</div>
+            <p>Land donations like his gave the growing Arab and Muslim community a physical foothold in the city — space that could be built on for generations.</p>
+          </div>
+        </button>
+      </div>
+      <div class="flip-outer">
+        <button class="flip-inner">
+          <div class="flip-face front">
+            <div class="num">III.</div>
+            <p>He supported Masjid Omar Kampong Melaka and a range of social causes.</p>
+            <div class="flip-hint">👉 Tap to flip!</div>
+          </div>
+          <div class="flip-face back">
+            <div class="num">Why it mattered</div>
+            <p>Supporting one of Singapore's oldest mosques anchored a place of worship — and community life — that has outlasted him by well over a century.</p>
+          </div>
+        </button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- BUSINESS -->
+<section id="business">
+  <div class="wrap">
+    <div class="section-head fade-up">
+      <span class="eyebrow">The Merchant at Work</span>
+      <h2>His Business Success</h2>
+    </div>
+    <div class="trio fade-up">
+      <div class="flip-outer">
+        <button class="flip-inner">
+          <div class="flip-face front">
+            <svg class="icon" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 26 L36 26 L32 34 L8 34 Z"/><path d="M20 26 V6 L32 22 Z"/></svg>
+            <div class="num">Trade</div>
+            <p>He traded goods across regional sea routes, linking Singapore to a wider commercial world.</p>
+            <div class="flip-hint">👉 Tap to flip!</div>
+          </div>
+          <div class="flip-face back">
+            <div class="num">Trade routes</div>
+            <p>Goods moving along these sea routes connected Singapore's harbour to ports across the region, feeding the island's growth as an entrepôt.</p>
+          </div>
+        </button>
+      </div>
+      <div class="flip-outer">
+        <button class="flip-inner">
+          <div class="flip-face front">
+            <svg class="icon" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="14" cy="16" r="6"/><circle cx="27" cy="16" r="6"/><path d="M4 34 C4 26 9 22 14 22 C19 22 24 26 24 34"/><path d="M17 34 C17 26 22 22 27 22 C32 22 37 26 37 34"/></svg>
+            <div class="num">Connections</div>
+            <p>He built strong business and merchant relationships that carried his ventures forward.</p>
+            <div class="flip-hint">👉 Tap to flip!</div>
+          </div>
+          <div class="flip-face back">
+            <div class="num">Networks of trust</div>
+            <p>In an era before instant communication, a merchant's reputation and personal connections were often as valuable as capital.</p>
+          </div>
+        </button>
+      </div>
+      <div class="flip-outer">
+        <button class="flip-inner">
+          <div class="flip-face front">
+            <svg class="icon" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M6 30 L14 18 L20 24 L34 8"/><path d="M26 8 H34 V16"/></svg>
+            <div class="num">Opportunity</div>
+            <p>He recognised and seized opportunity in Singapore's fast-growing port economy.</p>
+            <div class="flip-hint">👉 Tap to flip!</div>
+          </div>
+          <div class="flip-face back">
+            <div class="num">Right place, right time</div>
+            <p>Singapore's status as a free port from 1819 drew merchants from across the region — timing and initiative both played their part in his rise.</p>
+          </div>
+        </button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- LEGACY -->
+<section id="legacy" class="legacy-section">
+  <div class="wrap">
+    <div class="section-head fade-up">
+      <span class="eyebrow">What Endured</span>
+      <h2>His Lasting Legacy</h2>
+    </div>
+    <div class="trio fade-up">
+      <div class="flip-outer">
+        <button class="flip-inner">
+          <div class="flip-face front">
+            <svg class="icon" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M20 6 L20 34 M20 6 C13 10 8 10 5 8 C5 16 9 20 20 20 M20 6 C27 10 32 10 35 8 C35 16 31 20 20 20"/></svg>
+            <div class="num">Philanthropy</div>
+            <p>He encouraged a spirit of philanthropy that carried on through the generations after him.</p>
+            <div class="flip-hint">👉 Tap to flip!</div>
+          </div>
+          <div class="flip-face back">
+            <div class="num">A model to follow</div>
+            <p>Later Arab-Singaporean merchant families continued the same tradition of giving, following the example he set.</p>
+          </div>
+        </button>
+      </div>
+      <div class="flip-outer">
+        <button class="flip-inner">
+          <div class="flip-face front">
+            <svg class="icon" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M8 12 L20 6 L32 12 V32 H8 Z"/><path d="M8 12 L20 18 L32 12"/><path d="M20 18 V32"/></svg>
+            <div class="num">Welfare</div>
+            <p>He helped strengthen education and public welfare for the wider community.</p>
+            <div class="flip-hint">👉 Tap to flip!</div>
+          </div>
+          <div class="flip-face back">
+            <div class="num">Beyond his lifetime</div>
+            <p>Funding education and welfare meant his impact wasn't limited to his own trading years — it kept helping people long after 1852.</p>
+          </div>
+        </button>
+      </div>
+      <div class="flip-outer">
+        <button class="flip-inner">
+          <div class="flip-face front">
+            <svg class="icon" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="20" cy="20" r="14"/><path d="M20 12 V20 L26 24"/></svg>
+            <div class="num">Example</div>
+            <p>He showed, in his own lifetime, how personal success can genuinely benefit society.</p>
+            <div class="flip-hint">👉 Tap to flip!</div>
+          </div>
+          <div class="flip-face back">
+            <div class="num">A question for today</div>
+            <p>His life still raises a good question: what should successful people owe back to the community that helped them succeed?</p>
+          </div>
+        </button>
+      </div>
+    </div>
+
+    <div class="legacy-chips fade-up">
+      <div class="flip-outer" style="min-height:170px;">
+        <button class="flip-inner" style="min-height:170px;">
+          <div class="flip-face front">
+            <div class="chip-label">Aljunied Road</div>
+            <p>His name lives on today through Aljunied Road and the wider Aljunied area of Singapore.</p>
+            <div class="flip-hint">👉 Tap to flip!</div>
+          </div>
+          <div class="flip-face back">
+            <div class="chip-label">Still on the map</div>
+            <p>Streets named after early merchants like him are one of the quiet ways Singapore keeps its trading history visible today.</p>
+          </div>
+        </button>
+      </div>
+      <div class="flip-outer" style="min-height:170px;">
+        <button class="flip-inner" style="min-height:170px;">
+          <div class="flip-face front">
+            <div class="chip-label">A Remembered Philanthropist</div>
+            <p>He is remembered as a philanthropist and pioneer who gave generously back to society.</p>
+            <div class="flip-hint">👉 Tap to flip!</div>
+          </div>
+          <div class="flip-face back">
+            <div class="chip-label">Reputation over time</div>
+            <p>Being remembered generations later says something — his generosity clearly left a mark beyond his own community and era.</p>
+          </div>
+        </button>
+      </div>
+      <div class="flip-outer" style="min-height:170px;">
+        <button class="flip-inner" style="min-height:170px;">
+          <div class="flip-face front">
+            <div class="chip-label">A Shaped Heritage</div>
+            <p>His contributions helped shape the early Muslim community and heritage of Singapore.</p>
+            <div class="flip-hint">👉 Tap to flip!</div>
+          </div>
+          <div class="flip-face back">
+            <div class="chip-label">Part of a bigger story</div>
+            <p>His story is one thread in the wider history of Arab-Singaporean families who helped build early colonial Singapore.</p>
+          </div>
+        </button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FUN FACTS -->
+<section id="funfacts">
+  <div class="wrap">
+    <div class="section-head fade-up">
+      <span class="eyebrow">Did You Know?</span>
+      <h2>Fun Facts</h2>
+    </div>
+    <div class="fun-grid fade-up">
+      <div class="fun-card">
+        <button class="flip-inner">
+          <div class="fun-face front">
+            <span class="emoji">⛵</span>
+            <div class="fun-title">Months at Sea</div>
+            <div class="fun-cue">👉 Tap to reveal!</div>
+          </div>
+          <div class="fun-face back">
+            <div class="fun-title">Months at Sea</div>
+            <div class="fun-body">Back in the 1820s, there were no engines — just wind and stars. A voyage from Yemen to Singapore could take weeks or even months!</div>
+          </div>
+        </button>
+      </div>
+      <div class="fun-card">
+        <button class="flip-inner">
+          <div class="fun-face front">
+            <span class="emoji">🆓</span>
+            <div class="fun-title">A Brand New Port</div>
+            <div class="fun-cue">👉 Tap to reveal!</div>
+          </div>
+          <div class="fun-face back">
+            <div class="fun-title">A Brand New Port</div>
+            <div class="fun-body">Singapore only became a free trading port in 1819 — so when Syed Omar arrived in the 1820s, the whole settlement was practically brand new!</div>
+          </div>
+        </button>
+      </div>
+      <div class="fun-card">
+        <button class="flip-inner">
+          <div class="fun-face front">
+            <span class="emoji">🤝</span>
+            <div class="fun-title">Deals on Trust</div>
+            <div class="fun-cue">👉 Tap to reveal!</div>
+          </div>
+          <div class="fun-face back">
+            <div class="fun-title">Deals on Trust</div>
+            <div class="fun-body">No phones, no email, no contracts sent overnight. Merchants like him relied on reputation and a handshake to seal big trade deals.</div>
+          </div>
+        </button>
+      </div>
+      <div class="fun-card">
+        <button class="flip-inner">
+          <div class="fun-face front">
+            <span class="emoji">🛣️</span>
+            <div class="fun-title">Still On The Map</div>
+            <div class="fun-cue">👉 Tap to reveal!</div>
+          </div>
+          <div class="fun-face back">
+            <div class="fun-title">Still On The Map</div>
+            <div class="fun-body">Almost 200 years later, you can still visit Aljunied Road and Aljunied MRT station in Singapore — named after his family!</div>
+          </div>
+        </button>
+      </div>
+      <div class="fun-card">
+        <button class="flip-inner">
+          <div class="fun-face front">
+            <span class="emoji">🕌</span>
+            <div class="fun-title">A Very Old Mosque</div>
+            <div class="fun-cue">👉 Tap to reveal!</div>
+          </div>
+          <div class="fun-face back">
+            <div class="fun-title">A Very Old Mosque</div>
+            <div class="fun-body">Masjid Omar Kampong Melaka, which he supported, is one of the oldest mosques in Singapore — and it's still standing and in use today!</div>
+          </div>
+        </button>
+      </div>
+      <div class="fun-card">
+        <button class="flip-inner">
+          <div class="fun-face front">
+            <span class="emoji">💰</span>
+            <div class="fun-title">Giving It Away</div>
+            <div class="fun-cue">👉 Tap to reveal!</div>
+          </div>
+          <div class="fun-face back">
+            <div class="fun-title">Giving It Away</div>
+            <div class="fun-body">Instead of keeping all his wealth, he gave away land and funds for schools and welfare — pretty rare for a super successful merchant back then!</div>
+          </div>
+        </button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- QUIZ -->
+<section id="quiz">
+  <div class="wrap">
+    <div class="section-head fade-up">
+      <span class="eyebrow">Test Yourself</span>
+      <h2>How much did you pick up?</h2>
+    </div>
+    <div class="quiz-card fade-up" id="quizCard"></div>
+  </div>
+</section>
+
+<!-- CONCLUSION -->
+<section id="conclusion" class="conclusion">
+  <div class="wrap">
+    <span class="eyebrow fade-up">In Closing</span>
+    <div class="conclusion-rule fade-up"></div>
+    <blockquote class="fade-up" style="margin-top:28px;">
+      Syed Omar Aljunied showed that success is not measured only by wealth,
+      but by <span class="mark">contribution to society</span>. Through trade,
+      he helped support Singapore's early growth. Through generosity, he
+      improved community and religious life for many. Today, his legacy
+      continues to be remembered across Singapore.
+    </blockquote>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <svg class="mosque" viewBox="0 0 600 240" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <g stroke="#FFE8B8" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round" opacity="0.8">
+      <path d="M0 220 H600"/>
+      <rect x="150" y="150" width="300" height="70"/>
+      <path d="M150 150 C150 110 450 110 450 150"/>
+      <rect x="130" y="70" width="14" height="150"/>
+      <path d="M124 70 L150 30 L156 70 Z"/>
+      <rect x="456" y="70" width="14" height="150"/>
+      <path d="M450 70 L476 30 L482 70 Z"/>
+      <rect x="230" y="60" width="12" height="160"/>
+      <path d="M225 60 L246 24 L251 60 Z"/>
+      <rect x="358" y="60" width="12" height="160"/>
+      <path d="M353 60 L374 24 L379 60 Z"/>
+      <path d="M280 220 V170 C280 150 320 150 320 170 V220"/>
+    </g>
+  </svg>
+  <h2>Thank You</h2>
+  <p style="color:var(--text-soft); font-family:'Amiri',serif; font-style:italic; max-width:420px; margin:0 auto;">
+    For taking the time to walk through the life of Syed Omar Aljunied.
+  </p>
+  <div class="credit">
+    History Project · WA3
+    <div class="names">Nikhil &nbsp;·&nbsp; Arnav &nbsp;·&nbsp; Rifaie</div>
+  </div>
+</footer>
+
+<script>
+  const timelineData = [
+    { year:"1792", label:"Born", icon:"map", title:"Born in Hadhramaut, Yemen", body:"Syed Omar Aljunied was born in Hadhramaut, Yemen, into a respected Arab family." },
+    { year:"1820s", label:"Migrated", icon:"ship", title:"Migrated to Singapore", body:"He moved to Singapore during its early years as a British trading port." },
+    { year:"1820s–30s", label:"Trading Business", icon:"handshake", title:"Established His Trading Business", body:"He established himself as a successful merchant through trade and built strong connections." },
+    { year:"1830s–50s", label:"Leading Merchant", icon:"chart", title:"Became a Leading Merchant", body:"Through hard work and integrity, he became one of Singapore's most successful and influential Arab merchants." },
+    { year:"1830s–50s", label:"Education & Welfare", icon:"book", title:"Supported Education and Welfare", body:"He generously donated land and funds to support education, welfare, and various charitable causes for the community." },
+    { year:"1840s", label:"Masjid Omar", icon:"mosque", title:"Supported Masjid Omar Kampong Melaka", body:"He supported the growth and development of Masjid Omar Kampong Melaka, one of Singapore's oldest mosques." },
+    { year:"1840s–50s", label:"Community Leader", icon:"people", title:"Respected Community Leader", body:"He was highly respected for his wisdom, humility, and dedication to the well-being of the Arab and Muslim community." },
+    { year:"1852", label:"Passed Away", icon:"candle", title:"Passed Away in Singapore", body:"Syed Omar Aljunied passed away in Singapore in 1852. He is remembered for his kindness, contributions, and lasting legacy." }
+  ];
+
+  const icons = {
+    map: '<path d="M6 8 L16 4 L24 8 L34 4 V32 L24 36 L16 32 L6 36 Z"/><path d="M16 4 V32 M24 8 V36"/>',
+    ship: '<path d="M4 24 L36 24 L32 32 L8 32 Z"/><path d="M20 24 V6"/><path d="M20 8 L32 22 L20 22 Z"/>',
+    handshake: '<path d="M4 20 L14 20 L20 26 L14 32 L4 32 Z" opacity="0"/><circle cx="12" cy="14" r="5"/><circle cx="28" cy="14" r="5"/><path d="M4 34 C4 26 8 22 12 22 C16 22 20 26 20 34"/><path d="M20 34 C20 26 24 22 28 22 C32 22 36 26 36 34"/>',
+    chart: '<path d="M4 34 L4 8 M4 34 L36 34"/><path d="M10 28 L18 18 L24 22 L34 10"/>',
+    book: '<path d="M6 8 L18 4 L18 30 L6 34 Z"/><path d="M18 4 L30 8 L30 34 L18 30"/>',
+    mosque: '<path d="M8 34 H32 M12 34 V22 C12 16 28 16 28 22 V34" /><rect x="10" y="10" width="4" height="12"/><path d="M8 10 L12 2 L16 10 Z"/><rect x="26" y="10" width="4" height="12"/><path d="M24 10 L28 2 L32 10 Z"/>',
+    people: '<circle cx="14" cy="14" r="5"/><circle cx="26" cy="14" r="5"/><path d="M4 34 C4 26 9 22 14 22 C19 22 24 26 24 34"/><path d="M17 34 C17 26 21 22 26 22 C31 22 36 26 36 34"/>',
+    candle: '<rect x="16" y="14" width="8" height="20"/><path d="M20 14 C16 10 16 6 20 2 C24 6 24 10 20 14"/><path d="M8 34 H32"/>'
+  };
+
+  const track = document.getElementById('voyageTrack');
+  const card = document.getElementById('voyageCard');
+  const ship = document.getElementById('voyageShip');
+  let pointEls = [];
+
+  timelineData.forEach((d, i) => {
+    const btn = document.createElement('button');
+    btn.className = 'voyage-point';
+    btn.innerHTML = `<div class="voyage-year">${d.year}</div><div class="voyage-dot"></div><div class="voyage-label">${d.label}</div>`;
+    btn.addEventListener('click', () => selectPoint(i));
+    track.appendChild(btn);
+    pointEls.push(btn);
+  });
+
+  function renderCard(d){
+    card.innerHTML = `
+      <svg class="icon" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">${icons[d.icon]}</svg>
+      <div>
+        <h3>${d.title}</h3>
+        <p>${d.body}</p>
+      </div>`;
+  }
+
+  function positionShip(i){
+    const total = timelineData.length;
+    const pct = (i + 0.5) / total * 100;
+    ship.style.left = `calc(${pct}% - 17px)`;
+  }
+
+  function selectPoint(i){
+    pointEls.forEach(p => p.classList.remove('active'));
+    pointEls[i].classList.add('active');
+    renderCard(timelineData[i]);
+    positionShip(i);
+  }
+
+  selectPoint(0);
+  window.addEventListener('resize', () => {
+    const activeIdx = pointEls.findIndex(p => p.classList.contains('active'));
+    positionShip(activeIdx >= 0 ? activeIdx : 0);
+  });
+
+  // flip cards (trio + legacy chips + team + fun facts)
+  document.querySelectorAll('.flip-outer, .team-card, .fun-card').forEach(outer => {
+    const btn = outer.querySelector('button.flip-inner');
+    btn.addEventListener('click', () => outer.classList.toggle('flipped'));
+  });
+
+  // hero flag fun fact
+  const flagBtn = document.getElementById('flagBtn');
+  const flagFact = document.getElementById('flagFact');
+  if(flagBtn){
+    flagBtn.addEventListener('click', () => flagFact.classList.toggle('show'));
+  }
+
+  // confetti burst
+  function launchConfetti(){
+    const colors = ['#A8792C', '#9B4B30', '#24404F', '#D7B25B', '#6E4B27'];
+    const count = 90;
+    for(let i = 0; i < count; i++){
+      const piece = document.createElement('div');
+      piece.className = 'confetti-piece';
+      piece.style.left = Math.random() * 100 + 'vw';
+      piece.style.background = colors[Math.floor(Math.random() * colors.length)];
+      piece.style.animationDuration = (2.2 + Math.random() * 1.6) + 's';
+      piece.style.animationDelay = (Math.random() * 0.4) + 's';
+      piece.style.borderRadius = Math.random() > 0.5 ? '50%' : '2px';
+      document.body.appendChild(piece);
+      setTimeout(() => piece.remove(), 4200);
+    }
+  }
+
+  // accordion
+  document.querySelectorAll('.accordion-item').forEach(item => {
+    const trigger = item.querySelector('.accordion-trigger');
+    trigger.addEventListener('click', () => {
+      const wasOpen = item.classList.contains('open');
+      item.parentElement.querySelectorAll('.accordion-item').forEach(i => i.classList.remove('open'));
+      if(!wasOpen) item.classList.add('open');
+    });
+  });
+  document.querySelector('#introAccordion .accordion-item').classList.add('open');
+
+  // quiz
+  const quizData = [
+    {
+      q: "During which period did Syed Omar Aljunied establish his trading business?",
+      options: ["1820s–1830s", "1792", "1830s–1850s", "1840s only"],
+      correct: 0
+    },
+    {
+      q: "Which of these is NOT something the story says he did?",
+      options: ["Donated land for community development", "Supported Masjid Omar Kampong Melaka", "Became a respected community leader", "Served as an official advisor to the British colonial government"],
+      correct: 3
+    },
+    {
+      q: "According to \"His Business Success,\" what — besides trading across sea routes — helped him succeed?",
+      options: ["Government loans", "Strong business and merchant connections", "A royal appointment", "Inherited wealth from Singapore"],
+      correct: 1
+    },
+    {
+      q: "By the timeline, during which years was he seen as a respected community leader?",
+      options: ["1820s–1830s", "1830s only", "1840s–1850s", "1792–1820"],
+      correct: 2
+    },
+    {
+      q: "Roughly how many years did Syed Omar Aljunied spend in Singapore before he passed away?",
+      options: ["About 30 years", "About 10 years", "About 60 years", "Less than 5 years"],
+      correct: 0
+    },
+    {
+      q: "What two things does the \"Lasting Legacy\" section say still carry his name today?",
+      options: ["A university and a hospital", "A shopping mall and an MRT line", "A mosque and a school", "Aljunied Road and the Aljunied area"],
+      correct: 3
+    },
+    {
+      q: "What is the main point the Conclusion makes about success?",
+      options: ["Success should always be measured by wealth", "Success is not measured only by wealth, but by contribution to society", "Trade mattered more than generosity", "His legacy has mostly been forgotten"],
+      correct: 1
+    }
+  ];
+  let quizIndex = 0;
+  let quizScore = 0;
+  const quizCard = document.getElementById('quizCard');
+
+  function renderQuiz(){
+    if(quizIndex >= quizData.length){
+      const perfect = quizScore === quizData.length;
+      const scoreMessages = {
+        7: "Perfect score! You really know your history. 🎉",
+        6: "So close to perfect — brilliant work!",
+        5: "Great job — you clearly paid attention!",
+        4: "Nicely done — you've got a solid grasp of the story.",
+        3: "Good effort — a bit more than halfway there!",
+        2: "Halfway-ish! A quick scroll back up should fill the gaps.",
+        1: "A start! Scroll back up and see if you can spot the answers you missed.",
+        0: "Looks like this story didn't stick yet — take another look through the sections above and try again!"
+      };
+      const msg = scoreMessages[quizScore];
+      quizCard.innerHTML = `
+        <div class="quiz-done">
+          <div class="score">${quizScore} / ${quizData.length}</div>
+          <p>${msg}</p>
+          <button class="quiz-restart" id="quizRestart">Try again</button>
+        </div>`;
+      document.getElementById('quizRestart').addEventListener('click', () => {
+        quizIndex = 0; quizScore = 0; renderQuiz();
+      });
+      if(perfect) launchConfetti();
+      return;
+    }
+    const item = quizData[quizIndex];
+    const progress = quizData.map((_, i) => `<span class="${i < quizIndex ? 'done' : ''}"></span>`).join('');
+    quizCard.innerHTML = `
+      <div class="quiz-progress">${progress}</div>
+      <p class="quiz-question">${item.q}</p>
+      <div class="quiz-options">
+        ${item.options.map((opt, i) => `<button class="quiz-option" data-i="${i}">${opt}</button>`).join('')}
+      </div>
+      <div class="quiz-feedback" id="quizFeedback"></div>
+      <button class="quiz-next" id="quizNext">Next →</button>
+    `;
+    const optionBtns = quizCard.querySelectorAll('.quiz-option');
+    const feedback = document.getElementById('quizFeedback');
+    const nextBtn = document.getElementById('quizNext');
+    optionBtns.forEach(ob => {
+      ob.addEventListener('click', () => {
+        optionBtns.forEach(o => o.disabled = true);
+        const chosen = parseInt(ob.dataset.i);
+        if(chosen === item.correct){
+          ob.classList.add('correct');
+          feedback.textContent = "Correct!";
+          quizScore++;
+        } else {
+          ob.classList.add('wrong');
+          optionBtns[item.correct].classList.add('correct');
+          feedback.textContent = "Not quite — the correct answer is highlighted.";
+        }
+        nextBtn.classList.add('show');
+      });
+    });
+    nextBtn.addEventListener('click', () => { quizIndex++; renderQuiz(); });
+  }
+  renderQuiz();
+
+  // fade-up on scroll
+  const fadeEls = document.querySelectorAll('.fade-up');
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if(e.isIntersecting) e.target.classList.add('in'); });
+  }, { threshold: 0.15 });
+  fadeEls.forEach(el => io.observe(el));
+
+  // side nav active state
+  const navButtons = document.querySelectorAll('.side-nav button');
+  const sections = Array.from(navButtons).map(b => document.querySelector(b.dataset.target));
+  navButtons.forEach(b => {
+    b.addEventListener('touchstart', () => {
+      navButtons.forEach(o => o.classList.remove('tapped'));
+      b.classList.add('tapped');
+    }, { passive:true });
+    b.addEventListener('click', () => {
+      document.querySelector(b.dataset.target).scrollIntoView({behavior:'smooth'});
+    });
+  });
+  const navIO = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      const idx = sections.indexOf(entry.target);
+      if(entry.isIntersecting && idx >= 0){
+        navButtons.forEach(b => b.classList.remove('active'));
+        navButtons[idx].classList.add('active');
+      }
+    });
+  }, { threshold: 0.5 });
+  sections.forEach(s => s && navIO.observe(s));
+</script>
+
+</body>
+</html>
